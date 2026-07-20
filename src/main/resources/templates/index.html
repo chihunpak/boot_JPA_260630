@@ -9,7 +9,14 @@
     <div  class="container-md my-5">
         <h1>Spring Boot JPA Project...</h1>
         <div>
-            <img src="/image/original.png" alt="">
+            <h4>인기 게시글 TOP5</h4>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="board : ${bestBoards}">
+                    <a th:href="@{'/board/' + ${board.bno}}" th:text="${board.title}">제목</a>
+                    <span class="badge bg-secondary">조회수 <span th:text="${board.readCount}">0</span></span>
+                </li>
+            </ul>
         </div>
     </div>
 

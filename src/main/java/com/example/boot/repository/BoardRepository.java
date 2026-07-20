@@ -9,5 +9,5 @@ import java.util.List;
 /* jpaRepository<테이블명, id Type> id Type 클래스 타입만 가능 */
 public interface BoardRepository extends JpaRepository<Board, Long>, BoardCustomRepository {
     /* 기본 CRUD repository에서 알아서 사용가능.  특수 문법이 필요할 경우사용 */
-    List<Board> findByTop5ByOrderByIdDesc();
+    List<Board> findTop5ByOrderByReadCountDesc();
 }
